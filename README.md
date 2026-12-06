@@ -1,2 +1,2 @@
 # vtuber
-kawaii avatars from scratch 😈
+open source vtuber software, i think

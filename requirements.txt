@@ -12,6 +12,7 @@ numpy==2.5.5
 opencv-contrib-python==5.1.0.95
 opencv-python==5.1.0.95
 packaging==26.4
+Panda3D==1.10.16
 pillow==13.0.0
 pycparser==3.12
 pyparsing==3.3.3

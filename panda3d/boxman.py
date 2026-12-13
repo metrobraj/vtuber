@@ -4,6 +4,8 @@ from direct.showbase.ShowBase import ShowBase
 from direct.task import Task
 from direct.actor.Actor import Actor
 import simplepbr
+from direct.interval.IntervalGlobal import Sequence
+from panda3d.core import Point3
 
 
 class MyApp(ShowBase):
@@ -12,21 +14,18 @@ class MyApp(ShowBase):
 
         simplepbr.init()
 
-        # Load the environment model.
-        self.scene = self.loader.loadModel("models/environment")
-        # Reparent the model to render.
-        self.scene.reparentTo(self.render)
-        # Apply scale and position transforms on the model.
-        self.scene.setScale(0.25, 0.25, 0.25)
-        self.scene.setPos(-8, 42, 0)
+        self.setBackgroundColor(0.2, 0.2, 0.2, 1)
 
        
         # Load and transform the panda actor.
         self.boxman=Actor("../models/ash1.glb")
         self.boxman.setScale(1)
-        self.boxman.setPos(0, 15, 1)
+        self.boxman.setPos(0, 10, 0)
         self.boxman.reparentTo(self.render)
+        self.boxman.listJoints()
 
+        self.Lhand=self.boxman.controlJoint(None, "modelRoot", "boneLeft")
+        self.Lhand.setHpr(-180, 0, -90)
     
 
 app = MyApp()

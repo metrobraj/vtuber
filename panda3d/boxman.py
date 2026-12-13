@@ -14,7 +14,7 @@ class MyApp(ShowBase):
 
         simplepbr.init()
 
-        self.setBackgroundColor(0.2, 0.2, 0.2, 1)
+        self.setBackgroundColor(0, 0, 0, 1)
 
        
         # Load and transform the panda actor.
@@ -25,7 +25,8 @@ class MyApp(ShowBase):
         self.boxman.listJoints()
 
         self.Lhand=self.boxman.controlJoint(None, "modelRoot", "boneLeft")
-        self.Lhand.setHpr(-180, 0, -90)
+        self.Lhand.setHpr(-180, 0, -60)
+
     
 
 app = MyApp()
